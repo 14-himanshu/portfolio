@@ -211,27 +211,33 @@ export const architectures: Record<string, DiagramData> = {
   },
 
   /* ─── MEETINGIQ ──────────────────────────────────────────────────────────────
-     Audio → WhisperX → Parallel LangGraph Agents → SSE Stream → React UI
-     viewBox 500×210, NW=80, NH=26
+     WhisperX → 4 Parallel LangGraph Nodes → FastAPI SSE → React UI
+     viewBox 540×220, NW=80, NH=26 (symmetric 18px X / 25px Y margins)
   ─────────────────────────────────────────────────────────────────────────── */
   "meetingiq": {
-    viewBox: "0 0 500 210",
+    viewBox: "0 0 540 220",
     nodes: [
-      { id: "whisper",  label: "WhisperX",      sublabel: "Diarization",    x: 60,  y: 105, color: C.cyan    },
-      { id: "actions",  label: "Action Items",  sublabel: "LangGraph Node", x: 205, y: 38,  color: C.indigo  },
-      { id: "decis",    label: "Decisions",     sublabel: "LangGraph Node", x: 205, y: 105, color: C.violet  },
-      { id: "summary",  label: "Q&A + Summary", sublabel: "LangGraph Node", x: 205, y: 172, color: C.amber   },
-      { id: "sse",      label: "FastAPI SSE",   sublabel: "Live Stream",    x: 345, y: 105, color: C.pink    },
-      { id: "ui",       label: "React UI",      sublabel: "PostgreSQL",     x: 450, y: 105, color: C.emerald },
+      { id: "whisper",   label: "WhisperX",     sublabel: "Diarization",  x: 58,  y: 110, color: C.cyan    },
+      { id: "actions",   label: "Action Items", sublabel: "LangGraph",    x: 205, y: 38,  color: C.indigo  },
+      { id: "decisions", label: "Decisions",    sublabel: "LangGraph",    x: 205, y: 86,  color: C.violet  },
+      { id: "questions", label: "Questions",    sublabel: "LangGraph",    x: 205, y: 134, color: C.amber   },
+      { id: "summary",   label: "Summary",      sublabel: "LangGraph",    x: 205, y: 182, color: C.emerald },
+      { id: "sse",       label: "FastAPI SSE",  sublabel: "Live Stream",  x: 352, y: 110, color: C.pink    },
+      { id: "ui",        label: "React UI",     sublabel: "PostgreSQL",   x: 482, y: 110, color: C.emerald },
     ],
     edges: [
-      { id: "w-a", d: "M100,98 C130,38 165,38 165,38",   delay: 0.10, label: "transcript", lx: 125, ly: 52  },
-      { id: "w-d", d: "M100,105 H165",                    delay: 0.25 },
-      { id: "w-s", d: "M100,112 C130,172 165,172 165,172",delay: 0.40 },
-      { id: "a-e", d: "M245,38 C280,38 305,98 305,98",   delay: 0.65 },
-      { id: "d-e", d: "M245,105 H305",                    delay: 0.75, label: "parallel",   lx: 275, ly: 96  },
-      { id: "s-e", d: "M245,172 C280,172 305,112 305,112",delay: 0.85 },
-      { id: "e-u", d: "M385,105 H410",                    delay: 1.05, label: "stream",     lx: 398, ly: 95  },
+      // WhisperX right(98,110) → 4 parallel nodes left(165,y)
+      { id: "w-a", d: "M98,110 C132,110 132,38 165,38",   delay: 0.10, label: "transcript", lx: 120, ly: 52  },
+      { id: "w-d", d: "M98,110 C132,110 132,86 165,86",   delay: 0.20 },
+      { id: "w-q", d: "M98,110 C132,110 132,134 165,134", delay: 0.30 },
+      { id: "w-s", d: "M98,110 C132,110 132,182 165,182", delay: 0.40 },
+      // 4 parallel nodes right(245,y) → FastAPI SSE left(312,110)
+      { id: "a-e", d: "M245,38 C278,38 278,110 312,110",  delay: 0.60, label: "parallel",   lx: 290, ly: 52  },
+      { id: "d-e", d: "M245,86 C278,86 278,110 312,110",  delay: 0.70 },
+      { id: "q-e", d: "M245,134 C278,134 278,110 312,110",delay: 0.80 },
+      { id: "s-e", d: "M245,182 C278,182 278,110 312,110",delay: 0.90 },
+      // FastAPI SSE right(392,110) → React UI left(442,110)
+      { id: "e-u", d: "M392,110 H442",                    delay: 1.10, label: "stream",     lx: 417, ly: 100 },
     ],
   },
 }
