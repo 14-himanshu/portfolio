@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
-import { Workflow, BrainCircuit, ShieldCheck, MessageSquare, TerminalSquare, HeartPulse, LucideIcon } from "lucide-react";
+import { Workflow, BrainCircuit, ShieldCheck, MessageSquare, TerminalSquare, HeartPulse, Mic, Flame, LucideIcon } from "lucide-react";
 import { MouseEvent } from "react";
 
 type ProjectMeta = {
@@ -11,6 +11,16 @@ type ProjectMeta = {
 };
 
 const projectMetadata: Record<string, ProjectMeta> = {
+  "meetingiq": {
+    icon: Mic,
+    color: "#38bdf8", // Sky
+    gradient: "from-sky-500/20 to-indigo-500/20",
+  },
+  "wildfire-spread-prediction": {
+    icon: Flame,
+    color: "#fb923c", // Orange
+    gradient: "from-orange-500/20 to-red-500/20",
+  },
   "webhook-orchestrator": {
     icon: Workflow,
     color: "#c084fc", // Purple
