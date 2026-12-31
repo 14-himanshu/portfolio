@@ -84,62 +84,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "wildfire-spread-prediction",
-    title: "Wildfire Spread Prediction",
-    description:
-      "An end-to-end multimodal ML system predicting next-day wildfire propagation from 12 satellite, weather, and elevation bands using PyTorch U-Net and LightGBM.",
-    image: "/projects/wildfire-spread-prediction.png",
-    tags: ["PyTorch", "LightGBM", "FastAPI", "ONNX", "Docker"],
-    link: "https://github.com/14-himanshu/wildfire-spread-prediction",
-    github: "https://github.com/14-himanshu/wildfire-spread-prediction",
-    highlights: [
-      "PyTorch U-Net (+109.5% PR-AUC)",
-      "41× Faster GPU Inference",
-      "ONNX + FastAPI Serving",
-      "Dockerized GIS Dashboard",
-    ],
-    category: "ai",
-    caseStudy: {
-      summary:
-        "An end-to-end multimodal machine learning system that predicts next-day wildfire propagation from remote sensing satellite imagery, atmospheric weather reanalysis grids, and digital elevation models across 18,545 Google Research tiles (64 × 64 km each).",
-      sections: [
-        {
-          title: "Problem Formulation",
-          paragraphs: [
-            "Wildfire spread is governed by wind advection, topographic slope preheating, and fuel dryness across 4,096 coupled spatial pixels per tile. Active burning pixels make up less than 0.3% of observable land, creating a severe 99.7% class imbalance.",
-          ],
-          bullets: [
-            "12 Multimodal Channels: Elevation DEM, NDVI, drought index (PDSI), Energy Release Component (ERC), wind speed & direction, min/max temperature, humidity, precipitation, population density, and previous-day fire mask.",
-            "Target: Predict the active wildfire boundary mask at Day T+1 given environmental states at Day T.",
-          ],
-        },
-        {
-          title: "System Architecture & Data Quality",
-          paragraphs: [
-            "A zero-copy streaming TFRecord DataLoader processes 4GB of satellite shards in under 450MB of RAM, feeding both a 21-feature LightGBM baseline and a spatial PyTorch U-Net trained with Masked Focal-Tversky Loss.",
-          ],
-          bullets: [
-            "Dynamic Loss Masking: Ignores cloud/unobserved pixels (-1.0 sentinel present in 32.7% of tiles) during backpropagation.",
-            "Physical Data Defenses: Imputes missing 0.0 K temperature dropouts with regional medians, modulo-corrects corrupt wind azimuths into (u, v) vector components, and clips negative physical bounds.",
-            "Production Serving: Exports the trained model to ONNX and serves it via a containerized FastAPI REST microservice alongside an interactive Streamlit GIS dashboard using Docker Compose.",
-          ],
-        },
-        {
-          title: "Benchmark Results",
-          paragraphs: [
-            "Evaluated on held-out validation tiles covering over 1.25 million pixels:",
-          ],
-          bullets: [
-            "PR-AUC: 0.1255 (PyTorch U-Net) vs 0.0599 (LightGBM) — +109.5% improvement.",
-            "Recall (Fire Catch Rate): 39.94% vs 27.41% — +45.7% improvement.",
-            "ROC-AUC: 0.6301 vs 0.5933 (+6.2%), F1-Score: 0.2049 vs 0.1957 (+4.7%).",
-            "Inference Latency: 0.12 ms/tile (U-Net GPU) vs 4.98 ms/tile (LightGBM) — 41× faster.",
-          ],
-        },
-      ],
-    },
-  },
-  {
     slug: "nexus-research",
     title: "Nexus Research",
     description:

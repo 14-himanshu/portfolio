@@ -234,26 +234,4 @@ export const architectures: Record<string, DiagramData> = {
       { id: "e-u", d: "M385,105 H410",                    delay: 1.05, label: "stream",     lx: 398, ly: 95  },
     ],
   },
-
-  /* ─── WILDFIRE SPREAD PREDICTION ─────────────────────────────────────────────
-     TFRecord → Preprocessor → PyTorch U-Net / LightGBM → ONNX + FastAPI → GIS
-     viewBox 500×195, NW=80, NH=26
-  ─────────────────────────────────────────────────────────────────────────── */
-  "wildfire-spread-prediction": {
-    viewBox: "0 0 500 195",
-    nodes: [
-      { id: "data",   label: "12-Band Data", sublabel: "TFRecords",      x: 60,  y: 98,  color: C.cyan    },
-      { id: "prep",   label: "Streaming",    sublabel: "Mask & Scrub",   x: 185, y: 98,  color: C.amber   },
-      { id: "unet",   label: "PyTorch U-Net",sublabel: "Focal-Tversky",  x: 315, y: 50,  color: C.pink    },
-      { id: "lgbm",   label: "LightGBM",     sublabel: "21 Features",    x: 315, y: 146, color: C.indigo  },
-      { id: "serve",  label: "ONNX/FastAPI", sublabel: "GIS Dashboard",  x: 440, y: 98,  color: C.emerald },
-    ],
-    edges: [
-      { id: "d-p", d: "M100,98 H145",                       delay: 0.10, label: "64×64km",   lx: 123, ly: 88  },
-      { id: "p-u", d: "M225,92 C250,50 275,50 275,50",      delay: 0.35, label: "tensors",   lx: 245, ly: 60  },
-      { id: "p-l", d: "M225,104 C250,146 275,146 275,146",  delay: 0.55, label: "tabular",   lx: 245, ly: 138 },
-      { id: "u-s", d: "M355,50 C385,50 400,92 400,92",      delay: 0.80, label: "0.12ms",    lx: 382, ly: 60  },
-      { id: "l-s", d: "M355,146 C385,146 400,104 400,104",  delay: 0.95, label: "benchmark", lx: 385, ly: 138 },
-    ],
-  },
 }
