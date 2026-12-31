@@ -1,5 +1,9 @@
+import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import Pusher from "pusher";
+
+const ALLOWED_CHANNELS = new Set(["presence-portfolio"]);
+const SOCKET_ID_REGEX = /^\d+\.\d+$/;
 
 const pusher = new Pusher({
   appId: process.env.PUSHER_APP_ID!,
@@ -20,13 +24,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing parameters" }, { status: 400 });
     }
 
-    // We assign a random user_id to every anonymous visitor
-    const randomUserId = Math.random().toString(36).substring(2, 15);
+    if (!SOCKET_ID_REGEX.test(socketId)) {
+      return NextResponse.json({ error: "Invalid socket ID" }, { status: 400 });
+    }
+
+    if (!ALLOWED_CHANNELS.has(channelName)) {
+      return NextResponse.json({ error: "Forbidden channel" }, { status: 403 });
+    }
 
     const presenceData = {
-      user_id: randomUserId,
+      user_id: randomUUID(),
       user_info: {
-        // You can add more info here if you want (e.g. location, timezone)
         isAnonymous: true,
       },
     };
