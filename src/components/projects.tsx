@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "@/lib/data";
 import { architectures } from "@/lib/architecture";
@@ -130,11 +130,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
+const PROJECTS_PER_PAGE = 4;
+
 export function Projects() {
   const [activeTab, setActiveTab] = useState<'ai' | 'systems'>('ai');
-  
-  const aiProjects = projects.filter((p) => p.category === "ai");
-  const systemsProjects = projects.filter((p) => p.category === "systems");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const filteredProjects = projects.filter((p) => p.category === activeTab);
+  const totalPages = Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE);
+  const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE;
+  const visibleProjects = filteredProjects.slice(startIndex, startIndex + PROJECTS_PER_PAGE);
+
+  const handleTabChange = (tab: 'ai' | 'systems') => {
+    setActiveTab(tab);
+    setCurrentPage(1);
+  };
 
   return (
     <section id="projects" className="py-24 border-b border-border/50">
@@ -150,7 +160,7 @@ export function Projects() {
           <div className="flex justify-center mb-12 max-sm:mb-8 max-sm:px-2">
             <div className="w-full max-w-md bg-muted/50 backdrop-blur-lg border border-border/50 grid grid-cols-2 gap-1 rounded-lg p-1">
               <button
-                onClick={() => setActiveTab('ai')}
+                onClick={() => handleTabChange('ai')}
                 className={`inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium transition-all ${
                   activeTab === 'ai'
                     ? 'bg-background text-foreground shadow border border-border/50'
@@ -160,7 +170,7 @@ export function Projects() {
                 AI & Agentic Systems
               </button>
               <button
-                onClick={() => setActiveTab('systems')}
+                onClick={() => handleTabChange('systems')}
                 className={`inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium transition-all ${
                   activeTab === 'systems'
                     ? 'bg-background text-foreground shadow border border-border/50'
@@ -173,10 +183,47 @@ export function Projects() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {(activeTab === 'ai' ? aiProjects : systemsProjects).map((project, index) => (
+            {visibleProjects.map((project, index) => (
               <ProjectCard key={project.slug} project={project} index={index} />
             ))}
           </div>
+
+          {totalPages > 1 && (
+            <div className="mt-10 flex items-center justify-center gap-2">
+              <button
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                aria-label="Previous page"
+                className="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border/50 bg-muted/50 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  aria-current={currentPage === page ? "page" : undefined}
+                  className={`inline-flex items-center justify-center h-9 w-9 rounded-lg border text-sm font-medium transition-all ${
+                    currentPage === page
+                      ? 'bg-background text-foreground shadow border-border'
+                      : 'border-border/50 bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+
+              <button
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                aria-label="Next page"
+                className="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border/50 bg-muted/50 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
