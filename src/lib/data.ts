@@ -340,7 +340,8 @@ export const projects: Project[] = [
           ],
           bullets: [
             "Resilient Multi-Source Ingestion: Automatic parsing of articles, Notion pages, Reddit posts, Twitter feeds, and YouTube transcripts. Features an automatic public oEmbed API fallback to bypass data center IP blocks.",
-            "Descriptive RAG Chat & Cited Sources: A sidebar assistant that answers questions using only stored content, rendering descriptive inline badges with truncated card titles (e.g. [1] Ram Singh Verma...) and interactive source cards showing document details.",
+            "Descriptive RAG Chat & Cited Sources: A LangGraph RAG agent in FastAPI retrieves and streams Vector Search responses with inline citations and SSE-powered reasoning traces that progressively reveal as each answer renders.",
+            "Manifest V3 Chrome Extension: One-click web clipping wired directly to OAuth 2.0 authentication and the user's knowledge workspace.",
             "SaaS Pro Upgrade Funnel: Restricts free users to 5 manual neural extractions. Exceeding the quota displays a premium, glassmorphic conversion modal directing the user to a tab-linked billing settings panel (/settings?tab=billing) backed by a Razorpay payment gateway and an animated success completion page.",
             "Dynamic Settings & Privacy Panel: Allows users to manage custom profiles, set security passwords, toggle integrations, delete accounts, and update AI preferences (such as auto-tagging default states).",
           ],
@@ -351,10 +352,10 @@ export const projects: Project[] = [
             "The architecture consists of standard web layers coupled with background processors and queue workers:",
           ],
           bullets: [
-            "Frontend: React, TypeScript, Vite, React Router, Axios, Tailwind CSS, TanStack Query",
-            "Backend: Node.js, Express, TypeScript, MongoDB, Mongoose, Redis (BullMQ queues), Razorpay",
+            "Frontend & Extension: React, TypeScript, Vite, React Router, Axios, Tailwind CSS, TanStack Query, Manifest V3 Chrome Extension",
+            "Backend & Queues: Node.js, Express, FastAPI (Python), TypeScript, MongoDB, Mongoose, Redis (BullMQ queues), Razorpay",
             "Shared Layer: @secondbrain/contracts (Shared TypeScript DTO definitions and interfaces)",
-            "AI & Ingestion: Groq & OpenAI APIs, standard Vector Embeddings, Puppeteer & JSDOM, youtube-transcript",
+            "AI & Ingestion: LangGraph RAG agent, SSE reasoning traces, Groq & OpenAI APIs, Vector Embeddings, Puppeteer & JSDOM, youtube-transcript",
           ],
         },
         {
@@ -465,7 +466,9 @@ export const projects: Project[] = [
           bullets: [
             "JWT-based signup and login with session restore.",
             "Multi-room chat with join, leave, switch room, and unread badges.",
-            "Real-time room history plus live message broadcast.",
+            "End-to-end encrypted direct messaging with client-side RSA-OAEP + AES-GCM encryption for zero-knowledge privacy.",
+            "Peer-to-peer WebRTC audio and video calls with dynamic ICE negotiation.",
+            "Real-time room history plus live message broadcast with sub-50ms dispatch.",
             "Message lifecycle support for reply, edit, soft-delete, and reactions.",
             "Typing indicators and active users per room.",
             "File and image messaging through an authenticated upload endpoint.",
@@ -481,6 +484,7 @@ export const projects: Project[] = [
           bullets: [
             "Frontend: React 19, TypeScript, Vite, Tailwind CSS tokens.",
             "Backend: Node.js, Express 5, ws, TypeScript.",
+            "Security & Real-Time Media: Web Crypto API (RSA-OAEP + AES-GCM), WebRTC with dynamic ICE negotiation.",
             "Database: MongoDB plus Mongoose.",
             "APIs and services: Cloudinary for media storage, browser WebSocket API, and Fetch API.",
             "Deployment tooling: split deployment with a static frontend host and a Node backend host plus CORS and origin controls.",
