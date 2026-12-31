@@ -9,145 +9,88 @@ import { resume } from "@/lib/site";
 
 const CONTACT = {
   email: "himanshu.h2024@nst.rishihood.edu.in",
-  phone: "+91 70785 44148",
+  phone: "+917078544148",
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/himanshupandey14/" },
-  github: { label: "GitHub", href: "https://github.com/14-himanshu" },
-  leetcode: { label: "LeetCode", href: "https://leetcode.com/u/userxx/" },
-  portfolio: { label: "Portfolio", href: "https://www.himanshupandey.me/" },
+  github: { label: "Github", href: "https://github.com/14-himanshu" },
+  leetcode: { label: "Leetcode", href: "https://leetcode.com/u/userxx/" },
+  portfolio: { label: "Personal Portfolio", href: "https://www.himanshupandey.me/" },
 };
 
-const SKILLS = {
-  "Programming Languages": "Python, JavaScript, TypeScript, SQL",
-  "Generative AI & LLMs": "LangGraph, LangChain, RAG, Vector Embeddings",
-  "Machine Learning & Data": "Scikit-learn, PyTorch, Pandas, NumPy, Natural Language Processing",
-  "Databases & Vector Stores": "PostgreSQL, MongoDB",
-  "Backend & DevOps": "FastAPI, Docker, Git and GitHub",
-  "Core CS": "Computer Networks, Data Structures and Algorithms, DBMS",
-};
+const EDUCATION = [
+  {
+    year: "2024-2028",
+    degree: "Bachelor of Technology (Computer Science)",
+    institute: "Newton School of Technology, Rishihood University",
+    score: "7.47/10.0",
+  },
+  {
+    year: "2022-2023",
+    degree: "Intermediate (Class XII)",
+    institute: "Kendriya Vidyalaya Almora",
+    score: "8.8/10.0",
+  },
+  {
+    year: "2020-2021",
+    degree: "Matriculation (Class X)",
+    institute: "Holy Angel Public School",
+    score: "9.0/10.0",
+  },
+];
 
-const OPEN_SOURCE = [
-  {
-    org: "JupyterLab",
-    repo: "jupyterlab/jupyterlab & jupyter-chat",
-    date: "Nov – Dec 2026",
-    prs: [
-      { label: "9 PRs", href: "https://github.com/jupyterlab/jupyterlab/pulls?q=is%3Apr+author%3A14-himanshu+is%3Amerged" },
-      { label: "jupyter-chat #608", href: "https://github.com/jupyterlab/jupyter-chat/pull/608" },
-    ],
-    bullets: [
-      "Merged 9 PRs into JupyterLab, resolving bugs in the debugger, completer, windowed-list, notebook, and codemirror while patching the settings editor restore flow, adding Galata test coverage, and updating documentation guidelines.",
-      "Added screen reader announcements for incoming messages in jupyterlab/jupyter-chat.",
-    ],
-  },
-  {
-    org: "OWASP Nest",
-    repo: "OWASP/Nest",
-    date: "Dec 2026",
-    prs: [
-      { label: "PR #5966", href: "https://github.com/OWASP/Nest/pull/5966" },
-      { label: "PR #5957", href: "https://github.com/OWASP/Nest/pull/5957" },
-    ],
-    bullets: [
-      "Validated effective start/end dates on partial program updates (update_program) and added unit tests for apps.ai.text_splitting.",
-    ],
-  },
-  {
-    org: "Rocket.Chat & FindMyGSoC",
-    repo: "RocketChat/server-snap & FindMyGSoC",
-    date: "Nov 2026",
-    prs: [
-      { label: "server-snap #85", href: "https://github.com/RocketChat/server-snap/pull/85" },
-      { label: "FindMyGSoC #2109", href: "https://github.com/S3DFX-CYBER/FindMyGSoC/pull/2109" },
-      { label: "#2114", href: "https://github.com/S3DFX-CYBER/FindMyGSoC/pull/2114" },
-    ],
-    bullets: [
-      "Resolved a snap hook failure blocking mongod from locating bundled shared libraries via dpkg architecture fallback.",
-      "Eliminated per-keystroke DOM re-renders with 250ms debounced input handlers and encapsulated rawScore tiebreaker logic.",
-    ],
-  },
+const ACHIEVEMENTS: React.ReactNode[] = [
+  <>Merged <strong>9 PRs</strong> into <strong>JupyterLab</strong>, resolving bugs in the debugger, completer, <strong>windowed-list</strong>, notebook, and codemirror while patching the settings editor restore flow, adding <strong>Galata</strong> test coverage, and updating documentation guidelines.</>,
+  <>Contributed to <strong>Rocket.Chat/server-snap</strong> and <strong>FindMyGSoC</strong>, addressing a snap hook failure that blocked <strong>mongod</strong> from locating bundled libraries and eliminating per-keystroke DOM re-renders with <strong>250ms</strong> debounced input handlers.</>,
+  <>Reached <strong>CodeChef</strong> peak rating <strong>1205</strong> and Global Rank <strong>678 of 10,000+</strong> in <strong>Starters 265</strong>, completing 5 of 7 problems.</>,
+  <>Sharpened algorithmic thinking through daily <strong>LeetCode</strong> practice, applying <strong>DSA</strong> patterns to craft optimal solutions.</>,
+  <>Earned <strong>Gold</strong> level in the <strong>WorldQuant</strong> Challenge, constructing quantitative alphas on the USA <strong>TOP3000</strong> universe.</>,
 ];
 
 const PROJECTS = [
   {
     title: "Nexus Research",
-    subtitle: "Autonomous Multi-Agent AI Research Assistant",
     date: "July 2026",
-    stack: "React, TypeScript, FastAPI, PostgreSQL, LangGraph, Gemini, Tavily",
     live: "https://nexus-research-omega.vercel.app/",
     github: "https://github.com/14-himanshu/nexus-research",
     bullets: [
-      "Orchestrated a LangGraph state machine to plan, research, fact-check, and compile verified reports autonomously.",
-      "Integrated Tavily Search API for crawling and enforced a self-correction loop that prevents AI hallucinations.",
-      "Provisioned a FastAPI / PostgreSQL backend with BYOK Gemini support, workspace isolation, and status polling.",
-      "Composed a Framer Motion interface with an AgentTracker panel, clean Paper Mode, and one-click PDF export.",
+      <>Orchestrated a <strong>LangGraph</strong> state machine to plan, research, <strong>fact-check</strong>, and compile <strong>verified reports</strong> autonomously.</>,
+      <>Integrated <strong>Tavily Search API</strong> for crawling and enforced a <strong>self-correction loop</strong> that prevents <strong>AI hallucinations</strong>.</>,
+      <>Provisioned a <strong>FastAPI / PostgreSQL</strong> backend with <strong>BYOK Gemini</strong> support, workspace isolation, and status polling.</>,
+      <>Composed a <strong>Framer Motion</strong> interface with an <strong>AgentTracker</strong> panel, clean <strong>Paper Mode</strong>, and one-click <strong>PDF</strong> export.</>,
     ],
   },
   {
     title: "Slate",
-    subtitle: "Real-Time Encrypted Communication Platform",
     date: "December 2025",
-    stack: "React 19, TypeScript, Node.js, WebSockets, WebRTC, MongoDB, Cloudinary",
     live: "https://slate-project.vercel.app/",
     github: "https://github.com/14-himanshu/slate",
     bullets: [
-      "Built a real-time engine on WebSockets and Node.js with sub-50ms dispatch and concurrent user session support.",
-      "Secured direct messaging with client-side RSA-OAEP + AES-GCM encryption for zero-knowledge end-to-end privacy.",
-      "Implemented peer-to-peer WebRTC audio/video calls with dynamic ICE negotiation and Cloudinary media sharing.",
-      "Crafted a React 19 / TypeScript UI with threaded conversations, live presence indicators, and dark-mode design.",
+      <>Built a <strong>real-time</strong> engine on <strong>WebSockets</strong> and <strong>Node.js</strong> with sub-<strong>50ms</strong> dispatch and concurrent user session support.</>,
+      <>Secured direct messaging with client-side <strong>RSA-OAEP + AES-GCM</strong> encryption for zero-knowledge end-to-end privacy.</>,
+      <>Implemented peer-to-peer <strong>WebRTC</strong> audio/video calls with dynamic <strong>ICE</strong> negotiation and <strong>Cloudinary</strong> media sharing.</>,
+      <>Crafted a <strong>React 19 / TypeScript</strong> UI with threaded conversations, live presence indicators, and dark-mode design.</>,
     ],
   },
   {
     title: "Second Brain",
-    subtitle: "AI-Powered Knowledge Workspace",
     date: "December 2025",
-    stack: "React, TypeScript, FastAPI, Express, LangGraph, BullMQ, Redis, MongoDB",
     live: "https://secondbrain-chi.vercel.app/",
     github: "https://github.com/14-himanshu/secondbrain-monorepo",
     bullets: [
-      "Architected a LangGraph RAG agent in FastAPI to retrieve and stream Vector Search responses with citations.",
-      "Engineered an async BullMQ/Redis pipeline in Express to scrape, chunk, embed, and index multi-source knowledge.",
-      "Designed an SSE-powered frontend dashboard to progressively reveal model reasoning traces as each answer renders.",
-      "Developed a Manifest V3 Chrome extension for one-click web clipping, wired to OAuth 2.0 and Razorpay payments.",
+      <>Architected a <strong>LangGraph RAG</strong> agent in <strong>FastAPI</strong> to retrieve and stream <strong>Vector Search</strong> responses with citations.</>,
+      <>Engineered an async <strong>BullMQ/Redis</strong> pipeline in <strong>Express</strong> to scrape, chunk, embed, and index multi-source knowledge.</>,
+      <>Designed a <strong>SSE</strong>-powered frontend dashboard to progressively reveal model reasoning traces as each answer renders.</>,
+      <>Developed a <strong>Manifest V3</strong> Chrome extension for one-click web clipping, wired to <strong>OAuth 2.0</strong> and <strong>Razorpay</strong> payments.</>,
     ],
   },
 ];
 
-const EDUCATION = [
-  {
-    institution: "Newton School of Technology, Rishihood University",
-    detail: "Bachelor of Technology (Computer Science) — CGPA: 7.47/10.0",
-    year: "2024 – 2028",
-  },
-  {
-    institution: "Kendriya Vidyalaya Almora",
-    detail: "Intermediate (Class XII) — Grade: 8.8/10.0",
-    year: "2022 – 2023",
-  },
-  {
-    institution: "Holy Angel Public School",
-    detail: "Matriculation (Class X) — Grade: 9.0/10.0",
-    year: "2020 – 2021",
-  },
-];
-
-const CERTIFICATIONS = [
-  {
-    title: "Google AI Essentials Specialization",
-    issuer: "Google",
-    url: "https://www.coursera.org/account/accomplishments/specialization/AJOQZEZI5IV5",
-    date: "Jun 2026",
-    bullets: [
-      "Completed a rigorous 5-course curriculum covering advanced prompt engineering frameworks, productivity optimization, and responsible AI architectures.",
-      "Mastered practical generative AI strategies to accelerate software development workflows, automate data-driven problem solving, and mitigate algorithmic bias.",
-    ],
-  },
-];
-
-const ACHIEVEMENTS = [
-  "CodeChef: Reached peak rating 1205 and Global Rank 678 of 10,000+ in Starters 265, completing 5 of 7 problems.",
-  "LeetCode: Sharpened algorithmic thinking through daily practice, applying DSA patterns to craft optimal solutions.",
-  "WorldQuant Challenge: Earned Gold level, constructing quantitative alphas on the USA TOP3000 universe.",
-  "Hackathons: Participated in multiple hackathons, building and demoing working prototypes under tight deadlines with teammates.",
+const SKILLS = [
+  ["Programming Languages", "Python, JavaScript, TypeScript, SQL"],
+  ["Generative AI & LLMs", "LangGraph, LangChain, RAG, Vector Embeddings"],
+  ["Machine Learning & Data", "Scikit-learn, PyTorch, Pandas, NumPy, Natural Language Processing"],
+  ["Databases & Vector Stores", "PostgreSQL, MongoDB"],
+  ["Backend & DevOps", "FastAPI, Docker, Git and Github"],
+  ["Core CS", "Computer Networks, Data Structures and Algorithms, DBMS"],
 ];
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -203,109 +146,95 @@ export default function ResumePage() {
         </div>
       </header>
 
-      {/* ── Beautiful HTML Resume ── */}
+      {/* ── PDF-Matched HTML Resume ── */}
       <div className="resume-page-wrapper">
         <div className="resume-document">
           {/* ── Header ── */}
-          <div className="resume-header">
+          <div className="resume-header" style={{ textAlign: "left" }}>
             <h1 className="resume-name">Himanshu Pandey</h1>
-            <p className="resume-title">Full-Stack Engineer • Building production-grade distributed systems • Open to SDE Internships</p>
-            <div className="resume-contact-row">
-              <span>{CONTACT.phone}</span>
-              <span className="resume-contact-sep">|</span>
-              <a href={`mailto:${CONTACT.email}`} className="resume-contact-link">
+            <p className="text-[0.84rem] text-[#222222] leading-snug mt-1">
+              <strong>Phone:</strong> {CONTACT.phone}
+            </p>
+            <p className="text-[0.84rem] text-[#222222] leading-snug">
+              <strong>Email:</strong>{" "}
+              <a href={`mailto:${CONTACT.email}`} className="hover:underline">
                 {CONTACT.email}
               </a>
-              <span className="resume-contact-sep">|</span>
-              <a href={CONTACT.linkedin.href} target="_blank" rel="noopener noreferrer" className="resume-contact-link">
-                LinkedIn
+            </p>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.84rem] mt-0.5 text-[#1d4ed8]">
+              <a href={CONTACT.linkedin.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {CONTACT.linkedin.label}
               </a>
-              <span className="resume-contact-sep">|</span>
-              <a href={CONTACT.github.href} target="_blank" rel="noopener noreferrer" className="resume-contact-link">
-                GitHub
+              <span className="text-[#555555]">•</span>
+              <a href={CONTACT.github.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {CONTACT.github.label}
               </a>
-              <span className="resume-contact-sep">|</span>
-              <a href={CONTACT.leetcode.href} target="_blank" rel="noopener noreferrer" className="resume-contact-link">
-                LeetCode
+              <span className="text-[#555555]">•</span>
+              <a href={CONTACT.leetcode.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {CONTACT.leetcode.label}
               </a>
-              <span className="resume-contact-sep">|</span>
-              <a href={CONTACT.portfolio.href} target="_blank" rel="noopener noreferrer" className="resume-contact-link">
+              <span className="text-[#555555]">•</span>
+              <a href={CONTACT.portfolio.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {CONTACT.portfolio.label}
               </a>
             </div>
           </div>
 
-          {/* ── Technical Skills ── */}
+          {/* ── Education ── */}
           <section className="resume-section">
-            <SectionHeading>Technical Skills</SectionHeading>
-            <div className="resume-skills-grid">
-              {Object.entries(SKILLS).map(([category, items]) => (
-                <div key={category} className="resume-skill-row">
-                  <span className="resume-skill-label">{category}:</span>
-                  <span className="resume-skill-value">{items}</span>
-                </div>
-              ))}
+            <SectionHeading>EDUCATION</SectionHeading>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[0.84rem] text-[#111111] border-collapse">
+                <thead>
+                  <tr className="text-left font-bold border-b border-transparent">
+                    <th className="py-1 pr-3 w-[13%]">Year</th>
+                    <th className="py-1 pr-3 w-[34%]">Degree/Exam</th>
+                    <th className="py-1 pr-3 w-[41%]">Institute</th>
+                    <th className="py-1 text-right w-[12%]">CGPA/Marks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {EDUCATION.map((edu) => (
+                    <tr key={edu.year} className="align-top">
+                      <td className="py-0.5 pr-3 whitespace-nowrap">{edu.year}</td>
+                      <td className="py-0.5 pr-3">{edu.degree}</td>
+                      <td className="py-0.5 pr-3">{edu.institute}</td>
+                      <td className="py-0.5 text-right whitespace-nowrap">{edu.score}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-          {/* ── Open Source Contributions ── */}
+          {/* ── Achievements ── */}
           <section className="resume-section">
-            <SectionHeading>Open Source Contributions</SectionHeading>
-            {OPEN_SOURCE.map((item) => (
-              <div key={item.org} className="resume-project">
-                <div className="resume-project-header">
-                  <div>
-                    <span className="resume-project-title">{item.org}</span>
-                    <span className="resume-project-subtitle"> — {item.repo}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="resume-project-links">
-                      {item.prs.map((pr, idx) => (
-                        <React.Fragment key={pr.href}>
-                          {idx > 0 && <span className="resume-contact-sep">|</span>}
-                          <a href={pr.href} target="_blank" rel="noopener noreferrer" className="resume-link-pill">
-                            {pr.label}
-                          </a>
-                        </React.Fragment>
-                      ))}
-                    </div>
-                    <span className="resume-date">{item.date}</span>
-                  </div>
-                </div>
-                <ul className="resume-bullet-list mt-1.5">
-                  {item.bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <SectionHeading>ACHIEVEMENTS</SectionHeading>
+            <ul className="resume-bullet-list">
+              {ACHIEVEMENTS.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
           </section>
 
           {/* ── Projects ── */}
           <section className="resume-section">
-            <SectionHeading>Projects</SectionHeading>
+            <SectionHeading>PROJECTS</SectionHeading>
             {PROJECTS.map((project) => (
               <div key={project.title} className="resume-project">
                 <div className="resume-project-header">
-                  <div>
+                  <div className="flex flex-wrap items-baseline gap-1">
                     <span className="resume-project-title">{project.title}</span>
-                    <span className="resume-project-subtitle"> — {project.subtitle}</span>
+                    <span className="text-[0.84rem] text-[#222222]">
+                      ( <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-[#1d4ed8] hover:underline">Github</a> )
+                    </span>
+                    <span className="text-[0.84rem] text-[#222222]">
+                      ( <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-[#1d4ed8] hover:underline">Demo</a> )
+                    </span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="resume-project-links hidden sm:flex">
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="resume-link-pill">
-                        GitHub
-                      </a>
-                      <span className="resume-contact-sep">|</span>
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="resume-link-pill">
-                        Live Demo
-                      </a>
-                    </div>
-                    <span className="resume-date">{project.date}</span>
-                  </div>
+                  <span className="resume-date">{project.date}</span>
                 </div>
-                <p className="resume-stack">{project.stack}</p>
-                <ul className="resume-bullet-list">
+                <ul className="resume-bullet-list mt-1">
                   {project.bullets.map((b, i) => (
                     <li key={i}>{b}</li>
                   ))}
@@ -314,67 +243,27 @@ export default function ResumePage() {
             ))}
           </section>
 
-          {/* ── Education ── */}
+          {/* ── Skills ── */}
           <section className="resume-section">
-            <SectionHeading>Education</SectionHeading>
-            {EDUCATION.map((edu) => (
-              <div key={edu.institution} className="resume-edu-row">
-                <div>
-                  <span className="resume-edu-institution">{edu.institution}</span>
-                  <p className="resume-edu-detail">{edu.detail}</p>
-                </div>
-                <span className="resume-date">{edu.year}</span>
-              </div>
-            ))}
-          </section>
-
-          {/* ── Certifications ── */}
-          <section className="resume-section">
-            <SectionHeading>Certifications</SectionHeading>
-            {CERTIFICATIONS.map((cert) => (
-              <div key={cert.title} className="resume-project">
-                <div className="resume-project-header">
-                  <div>
-                    {cert.url ? (
-                      <a
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="resume-project-title hover:underline underline-offset-4 cursor-pointer"
-                      >
-                        {cert.title}
-                      </a>
-                    ) : (
-                      <span className="resume-project-title">{cert.title}</span>
-                    )}
-                    {cert.issuer && <span className="resume-project-title"> | {cert.issuer}</span>}
-                  </div>
-                  <span className="resume-date">{cert.date}</span>
-                </div>
-                <ul className="resume-bullet-list mt-2">
-                  {cert.bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          {/* ── Achievements ── */}
-          <section className="resume-section">
-            <SectionHeading>Achievements & Coding Profiles</SectionHeading>
+            <SectionHeading>SKILLS</SectionHeading>
             <ul className="resume-bullet-list">
-              {ACHIEVEMENTS.map((achievement, i) => {
-                const [boldPart, rest] = achievement.split(": ");
-                return (
-                  <li key={i}>
-                    <strong>{boldPart}:</strong> {rest}
-                  </li>
-                );
-              })}
+              {SKILLS.map(([label, value]) => (
+                <li key={label}>
+                  <strong>{label}:</strong> {value}
+                </li>
+              ))}
             </ul>
           </section>
 
+          {/* ── Extra-Curricular Activities ── */}
+          <section className="resume-section mb-0">
+            <SectionHeading>EXTRA-CURRICULAR ACTIVITIES</SectionHeading>
+            <ul className="resume-bullet-list">
+              <li>
+                Participated in <strong>multiple hackathons</strong>, building and demoing working <strong>prototypes</strong> under tight deadlines with teammates.
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </main>
