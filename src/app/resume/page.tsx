@@ -38,7 +38,8 @@ const EDUCATION = [
 ];
 
 const ACHIEVEMENTS: React.ReactNode[] = [
-  <>Merged <strong>9 PRs</strong> into <strong>JupyterLab</strong>, resolving bugs in the debugger, completer, <strong>windowed-list</strong>, notebook, and codemirror while patching the settings editor restore flow, adding <strong>Galata</strong> test coverage, and updating documentation guidelines.</>,
+  <>Merged <strong>9 PRs</strong> into <strong>JupyterLab</strong> (plus <strong>jupyter-chat #608</strong>), resolving bugs in the debugger, completer, <strong>windowed-list</strong>, notebook, and codemirror while patching the settings editor restore flow, adding <strong>Galata</strong> test coverage, and updating documentation guidelines.</>,
+  <>Merged <strong>2 PRs</strong> into <strong>OWASP/Nest</strong> (<strong>#5966</strong>, <strong>#5957</strong>), validating effective start/end dates on partial <strong>update_program</strong> mutations and adding unit tests for <strong>apps.ai.text_splitting</strong>.</>,
   <>Contributed to <strong>Rocket.Chat/server-snap</strong> and <strong>FindMyGSoC</strong>, addressing a snap hook failure that blocked <strong>mongod</strong> from locating bundled libraries and eliminating per-keystroke DOM re-renders with <strong>250ms</strong> debounced input handlers.</>,
   <>Reached <strong>CodeChef</strong> peak rating <strong>1205</strong> and Global Rank <strong>678 of 10,000+</strong> in <strong>Starters 265</strong>, completing 5 of 7 problems.</>,
   <>Sharpened algorithmic thinking through daily <strong>LeetCode</strong> practice, applying <strong>DSA</strong> patterns to craft optimal solutions.</>,

@@ -882,6 +882,14 @@ export const projects: Project[] = [
 
 export const experience = [
   {
+    company: "2026 — Now",
+    role: "Open Source Contributor",
+    duration: "JupyterLab · OWASP · Rocket.Chat",
+    logo: "https://ui-avatars.com/api/?name=Open+Source&background=6366F1&color=fff",
+    description:
+      "Merged 9 PRs into JupyterLab (debugger, completer, windowed-list, notebook, codemirror, settings editor, Galata tests, docs) plus jupyterlab/jupyter-chat (#608). Merged 2 PRs into OWASP/Nest (#5966 date validation, #5957 AI text-splitting unit tests). Fixed mongod shared-library lookup in Rocket.Chat/server-snap (#85) and debounced search inputs + encapsulated rawScore in FindMyGSoC (#2109, #2114).",
+  },
+  {
     company: "2024 — Now",
     role: "Shipped AI-integrated production systems",
     duration: "Current Focus",

@@ -8,7 +8,7 @@ const skillCategories = [
     name: "Frontend",
     icon: Layout,
     description: "UI layer across shipped projects",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite", "Framer Motion"],
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite", "Framer Motion", "WebRTC"],
   },
   {
     name: "Backend",
@@ -19,14 +19,14 @@ const skillCategories = [
   {
     name: "AI & Data",
     icon: Brain,
-    description: "Pipelines for agent orchestration",
-    skills: ["LangGraph", "LangChain", "Groq", "OpenAI", "Vector Embeddings", "RAG"],
+    description: "Pipelines for agent orchestration & ML",
+    skills: ["LangGraph", "LangChain", "Groq", "OpenAI", "PyTorch", "Scikit-learn", "RAG"],
   },
   {
     name: "Infrastructure",
     icon: Layers,
     description: "Delivery and deployment",
-    skills: ["MongoDB", "Cloudinary", "Razorpay", "Vercel", "Render", "Git"],
+    skills: ["PostgreSQL", "MongoDB", "Docker", "Cloudinary", "Razorpay", "Vercel", "Git"],
   },
 ];
 
