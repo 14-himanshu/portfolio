@@ -98,7 +98,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* Content Area */}
       <div className="p-5 flex flex-col flex-grow">
-        <h3 className="text-xl font-bold tracking-tight mb-2">
+        <h3 className="text-xl font-bold tracking-tight mb-2 text-foreground">
           <Link href={`/projects/${project.slug}`} className="hover:text-primary transition-colors">
             {project.title}
           </Link>
